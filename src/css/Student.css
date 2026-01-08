@@ -1,0 +1,33 @@
+.stmain {
+    width: 600px;
+    font-family: Arial, sans-serif;
+    margin: 14vh auto 5vh auto;
+}
+
+.stbutton {
+    display: flex;
+    gap: 175px;
+    width: 100%;
+    margin-top: 2.5vh;
+}
+
+.maroon-button {
+  background-color: #581428;
+  color: white;
+  padding: 14px 20px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.maroon-button:hover {
+  background-color: #e5702e;
+}
+
+#sterr-msg {
+  color: red;
+  font-size: small;
+  margin: 15px 0 -10px 0;
+}

@@ -1,0 +1,66 @@
+.clmain {
+    background-color: white;
+    overflow: auto;
+    width: 600px;
+    box-shadow: 3px 3px 5px rgba(58, 58, 58, 0.373);
+    font-family: Arial, sans-serif;
+    border-radius: 10px;
+    margin: 5vh auto 0 auto;
+}
+
+.head {
+    background-color: #f8f9fa;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    outline: 2px solid rgb(220, 220, 220);
+    outline-offset: -2px;
+    padding: 1px 20px;
+}
+
+.title {
+    color: #581428;
+}
+
+.classadd-input {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 12px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.container {
+  padding: 16px;
+}
+
+.more-options {
+  font-size: small;
+  text-align: center;
+}
+
+.class-times {
+  background-color: white;
+  border: 0px;
+  color:#581428;
+}
+
+.class-times:active {
+  color:#e5702e;
+}
+
+#clerr-msg {
+  color: red;
+  font-size: small;
+  margin: -20px 0 -5px 0;
+}
+
+.err-box {
+  border: 1px solid #fc8686;
+  background-color: #ffe6e6;
+}
+
+.err-box:focus {
+  outline: 1.5px solid #ff0000;
+  border-radius: 3px;
+}
