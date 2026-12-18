@@ -86,7 +86,11 @@ function Signup() {
 
      if (!response.ok) {
       let result = {};
-      try { result = await response.json(); } catch {}
+      try {
+        result = await response.json();
+      } catch {
+        result = {};
+      }
       if (response.status === 409) setError("Account already exists");
       else setError(result.error || "Unexpected server error");
       return;
@@ -99,7 +103,8 @@ function Signup() {
     }
 
     } catch (err) {
-      setError("Rerouting error");
+      console.error("Login error:", err);
+      setError(err.message);
     }
   }
 

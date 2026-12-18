@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import "../css/Student.css";
 import ClassAdd from "../components/ClassAdd";
 
 function Student() {
-  const userID = 10;
+  const location = useLocation();
+  const userID = location.state?.userID || localStorage.getItem("userID");
   const MaxClasses = 18;
 
   const [classes, setClasses] = useState([
@@ -31,9 +33,9 @@ function Student() {
   setClasses(prev =>
       prev.map((cls, i) =>
         i === classIndex
-          ? { 
-              ...cls, 
-              times: [...cls.times, { start: "", end: "", days: [] }] 
+          ? {
+              ...cls,
+              times: [...cls.times, { start: "", end: "", days: [] }]
             }
           : cls
       )
@@ -77,6 +79,8 @@ function Student() {
   }
 
   // TESTING SUBMISSION
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [bigError, setBigError] = useState("");
   const [specificError, setSpecificError] = useState("");
   const [errorEntry, setErrorEntry] = useState(0);
@@ -116,7 +120,7 @@ function Student() {
 
     // CHECK COURSE CODE AND PARTIAL ENTRIES
     for (let i = 0; i < cleaned.length; i++) {
-    const course = cleaned[i].courseCode.trim();
+    const course = cleaned[i].courseCode.trim().toUpperCase();;
 
     if (!allowedCourseCodePattern.test(course)) {
       setBigError(`Error with Class #${i + 1}`);
@@ -158,31 +162,43 @@ function Student() {
     }
   }
 
-    try {
-      const newUser = {
-        userID,
-        userclasses: cleaned
-      };
+  try {
+    setError("");
+    setSuccess("");
 
-      const response = await fetch("http://localhost/reactapp/studentAddData.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newUser),
-      });
+    const newUser = {
+      userID,
+      userclasses: cleaned.map(cls => ({
+        ...cls,
+        courseCode: cls.courseCode.trim().toUpperCase(),
+        times: cls.times
+      }))
+    };
+
+    const response = await fetch("http://localhost/reactapp/studentAddData.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newUser),
+    });
+
+    let result = {};
+
+    try {
+      result = await response.json();
+    } catch {
+      result = {};
+    }
 
     if (!response.ok) {
-      let result = {};
-      try { result = await response.json(); } catch {}
-      if (response.status === 409) setError("Account already exists");
-      else setError(result.error || "Unexpected server error");
+      setError(result.error || "Unable to submit schedule.");
       return;
     }
 
-    navigate("/edit", { state: { studentID: result.userID } });
+    setSuccess("Your schedule was submitted successfully!");
 
-    } catch (err) {
-      setError("Rerouting error");
-    }
+  } catch {
+    setError("Unable to connect to the server. Please try again.");
+  }
   };
 
   return (
@@ -203,7 +219,9 @@ function Student() {
             errorEntry={errorEntry}
           />
         ))}
-        {bigError && (<div id="sterr-msg">{bigError}</div>)}
+        {bigError && <div id="sterr-msg">{bigError}</div>}
+        {error && <div id="sterr-msg">{error}</div>}
+        {success && <div id="stsuccess-msg">{success}</div>}
         <div className="stbutton">
           <button className="maroon-button" type="button" onClick={addClass}><b>Add Entry</b></button>
           <button className="maroon-button" type="submit"><b>Submit</b></button>

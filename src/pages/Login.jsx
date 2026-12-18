@@ -62,12 +62,17 @@ function Login() {
     }
 
     const isStudent = Number(result.student) === 1;
+    localStorage.setItem("userID", result.userID);
     navigate(isStudent ? "/student" : "/admin", {
-      state: { firstName: result.fname },
+      state: {
+        firstName: result.fname,
+        userID: result.userID
+      },
     });
 
     } catch (err) {
-      setError("Rerouting error");
+      console.error("Signup error:", err);
+      setError(err.message);
     }
   }
   return (
@@ -79,9 +84,9 @@ function Login() {
             <label htmlFor="email"><b>Email</b></label>
             <input className={errorBox === 1 ? "err-box" : "login-input"}
                 value={email}
-                onChange={e => {setEmail(e.target.value); clearErrorOnType(1);}} 
+                onChange={e => {setEmail(e.target.value); clearErrorOnType(1);}}
                 type="text" placeholder="Enter Email" name="email" required/>
-      
+
             <label htmlFor="psw"><b>Password</b></label>
             <input className={errorBox === 2 ? "err-box" : "login-input"}
                 value={psw}
